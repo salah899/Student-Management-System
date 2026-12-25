@@ -9,13 +9,11 @@ public class EditStudentDialog extends JDialog {
     private JTextField phoneField;
     private JButton saveButton;
     private JButton cancelButton;
-
     private Object[] data = null;
 
     public EditStudentDialog(JFrame parent, Object[] oldData) {
         super(parent, "Edit Student", true);
         setContentPane(contentPane);
-        getRootPane().setDefaultButton(saveButton);
         setSize(400, 300);
         setLocationRelativeTo(parent);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
@@ -25,6 +23,11 @@ public class EditStudentDialog extends JDialog {
         ageField.setText(String.valueOf(oldData[2]));
         emailField.setText(String.valueOf(oldData[3]));
         phoneField.setText(String.valueOf(oldData[4]));
+
+        JTextField[] fields = {idField, nameField, ageField, emailField, phoneField};
+        for (JTextField f : fields) {
+            f.addActionListener(e -> saveButton.doClick());
+        }
 
         saveButton.addActionListener(e -> {
             String id = idField.getText().trim();
@@ -38,12 +41,17 @@ public class EditStudentDialog extends JDialog {
                 return;
             }
             try {
+                Integer.parseInt(id);
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(contentPane, "id must be a number");
+                return;
+            }
+            try {
                 Integer.parseInt(age);
             } catch (NumberFormatException ex) {
                 JOptionPane.showMessageDialog(contentPane, "Age must be a number");
                 return;
             }
-
             int confirm = JOptionPane.showConfirmDialog(contentPane,
                     "Are you sure you want to save changes?",
                     "Confirm Edit", JOptionPane.YES_NO_OPTION);

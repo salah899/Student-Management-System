@@ -1,6 +1,6 @@
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
-//import java.awt.*;
+import java.awt.*;
 public class Student_Panel extends JFrame {
     private JPanel mainPanel;
     private JPanel header;
@@ -14,17 +14,11 @@ public class Student_Panel extends JFrame {
         setTitle("Student Registration");
         setSize(800,600);
         setContentPane(mainPanel);
-        DefaultTableModel mod =new DefaultTableModel(columsname,0){
-            @Override
-            public boolean isCellEditable(int row, int column) {
-                return false; // التعديل يكون من الـ Edit بس
-            }
-        };
+        DefaultTableModel mod =new DefaultTableModel(columsname,0);
         StudentTable.setModel(mod);
         StudentTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         mod.addRow(new Object[]{"1","salah","20","slh8993901@gmail.com","01019879737"});
 
-        // ===== ADD =====
         ADD.addActionListener(e -> {
             AddStudentDialog dialog = new AddStudentDialog(this);
             Object[] newRow = dialog.showDialog();
@@ -32,8 +26,6 @@ public class Student_Panel extends JFrame {
                 mod.addRow(newRow);
             }
         });
-
-        // ===== EDIT =====
         editButton.addActionListener(e -> {
             int row = StudentTable.getSelectedRow();
             if (row == -1) {
@@ -53,7 +45,6 @@ public class Student_Panel extends JFrame {
             }
         });
 
-        // ===== DELETE =====
         deleteButton.addActionListener(e -> {
             int row = StudentTable.getSelectedRow();
             if (row == -1) {

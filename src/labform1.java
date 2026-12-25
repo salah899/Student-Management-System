@@ -19,7 +19,6 @@ public class labform1 extends JFrame {
             String userName = textField1.getText();
             String Password = passwordField1.getText();
             if (userName.equals("admin") && Password.equals("admin")){
-                //JOptionPane.showMessageDialog(mainpanel,"Success");
                 new Student_Panel();
                 this.dispose();
             }
